@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minesweeper — Sea Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="sea-bg">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+<div class="screen active" id="screen-title">
+  <div class="title-logo">⚓ Minesweeper</div>
+  <div class="title-sub">— Sea Edition —</div>
+  <div class="difficulty-cards">
+    <div class="diff-card selected" onclick="selectDiff('easy',this)">
+      <div class="diff-badge">BEGINNER</div>
+      <div class="diff-icon">🌊</div>
+      <div class="diff-name">Calm Waters</div>
+      <div class="diff-detail">8 × 8 grid<br>10 mines</div>
+    </div>
+    <div class="diff-card" onclick="selectDiff('medium',this)">
+      <div class="diff-badge">SAILOR</div>
+      <div class="diff-icon">⛵</div>
+      <div class="diff-name">Open Sea</div>
+      <div class="diff-detail">12 × 12 grid<br>30 mines</div>
+    </div>
+    <div class="diff-card" onclick="selectDiff('hard',this)">
+      <div class="diff-badge">ADMIRAL</div>
+      <div class="diff-icon">🏴‍☠️</div>
+      <div class="diff-name">Stormy Depths</div>
+      <div class="diff-detail">16 × 16 grid<br>99 mines</div>
+    </div>
+  </div>
+  <button class="start-btn" onclick="startGame()">SET SAIL</button>
+</div>
+
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <div class="game-title-small" onclick="goToMenu()">⚓ SEA EDITION</div>
+    <div style="display:flex;gap:0.8rem;align-items:center;">
+      <div class="stat-pill">💣 <span id="mine-count">000</span></div>
+      <div class="stat-pill">⏱ <span id="timer-disp">000</span></div>
+    </div>
+    <div style="display:flex;gap:0.5rem;">
+      <button class="game-ctrl-btn" id="flag-btn" onclick="toggleFlagMode()">🚩 FLAG</button>
+      <button class="game-ctrl-btn" onclick="resetGame()">NEW GAME</button>
+    </div>
+  </div>
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+  <div id="msg-area"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
